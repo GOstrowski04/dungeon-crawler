@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b1huewemtay5t"]
+
+[ext_resource type="Script" uid="uid://dhci73qg7trqn" path="res://interactables/door.gd" id="1_8rerx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e68cg"]
+size = Vector3(1.5, 2.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e68cg"]
+size = Vector3(1.5, 2.4, 0.1)
+
+[node name="Door" type="StaticBody3D" unique_id=503610575]
+script = ExtResource("1_8rerx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1384384759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+shape = SubResource("BoxShape3D_e68cg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=363866173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+mesh = SubResource("BoxMesh_e68cg")

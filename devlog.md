@@ -1,0 +1,24 @@
+Devlog written by me to document my progress through the project, notes from it will be used in the thesis document and to help with learning Godot more in-depth.
+## 2026-12-12
+Created a git repository with the game project directory. Created three scenes in Godot - test room, which is used for testing changes; player, which is the controlled character, and door, which is an interactable object.
+Added 2 GDScript scripts for scenes.
+### player.gd
+Script attached to the Player scene, responsible mainly for movement and interaction.
+- Added keyboard input mapping for movement and interacting.
+- Added mouse movement tracking for moving the camera.
+- Added a `RayCast3D` child node for the camera that checks for colliders in 1.5m in front of the player, used for interacting with objects.
+- If the interact button is pressed while `RayCast3D` is detecting a collider - the script will look for said target's `interact()` method, then calls it if it exists.
+### door.gd
+Script attached to a Door scene, responsible for handling "opening" the door. Script stores a boolean `_is_open` variable (`false` by default), which is responsible for blocking the door from being interacted with after it's been opened, and an `interact()` method which simulates the door opening.
+
+At first I've tried doing a simple rotation + position change in the method, due to the fact that simply rotating the door uses its origin as the pivot point, however that was more complicated than it needed to be, so instead of that I've
+changed the position of `CollisionShape3D` and `MeshInstance3D`, but left the root Door `StaticBody3D` node unchanged, which resulted in the Door node's origin point being on the edge of the door, and it made the script much simpler - it only required the rotation at that point.
+
+Opening the door looked instant with this implementation, so instead of doing a simple `rotate_y` method I've used a `Tween` object, which in Godot is used for making 'animations requiring a numerical property to be 
+interpolated over a range of values' ([Godot Docs: Tween](https://docs.godotengine.org/en/4.7/classes/class_tween.html)). The result ended up being the door having an opening animation. The line of code ended up being `get_tree().create_tween().tween_property(self, "rotation", Vector3(0, deg_to_rad(90),0), 0.75).as_relative()`. Explanation of parameters:
+- `self` refers to the object being changed, in this case it's the root Door `StaticBody3D` node
+- `"rotation"` refers to the value being changed, in this case its rotation value `Vector3(x,y,z)`, other examples could be `color` or `scale`
+- `Vector3(0, deg_to_rad(90),0)` refers to the target value, in this case its rotation by 90 degrees on the Y axis
+- `0.75` refers to time it takes for the value to change to its target, in this case it's 0.75s which results in the animation lasting that long.
+
+The `as_relative()` makes the tween add 90 degrees to the door's current Y rotation, instead of rotating it to exactly 90 degrees.
