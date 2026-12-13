@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dicasnkal1g5b"]
+
+[ext_resource type="Script" uid="uid://dpl0rlqxn2uro" path="res://hud.gd" id="1_15n47"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rkbax"]
+font_size = 32
+font_color = Color(0.84, 0.84, 0.33599997, 1)
+outline_size = 1
+outline_color = Color(0.84, 0.714, 0.33599997, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=113396407]
+script = ExtResource("1_15n47")
+
+[node name="MessageLabel" type="Label" parent="." unique_id=377367167]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.5
+offset_top = 10.0
+offset_right = 0.5
+offset_bottom = 33.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_rkbax")
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1500872789]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="hide_message"]

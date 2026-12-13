@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c1s6pvd2w7jyf"]
+
+[ext_resource type="Script" uid="uid://n5rgr5cmasrr" path="res://interactables/key.gd" id="1_llqk3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxcyw"]
+albedo_color = Color(1, 0.7607843, 0.2, 1)
+metallic = 1.0
+roughness = 0.29
+
+[sub_resource type="BoxMesh" id="BoxMesh_q0hl3"]
+size = Vector3(0.3, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_llqk3"]
+size = Vector3(0.3, 0.1, 0.1)
+
+[node name="Key" type="StaticBody3D" unique_id=902939151]
+script = ExtResource("1_llqk3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1967825506]
+material_override = SubResource("StandardMaterial3D_dxcyw")
+mesh = SubResource("BoxMesh_q0hl3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=905297714]
+shape = SubResource("BoxShape3D_llqk3")

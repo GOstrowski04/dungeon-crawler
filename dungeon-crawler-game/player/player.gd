@@ -3,10 +3,15 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 @export var mouse_sensitivity := 0.0015
+@export var has_key := false
+
 @onready var camera: Camera3D = $Camera3D
 @onready var camera_ray: RayCast3D = $Camera3D/RayCast3D
+@onready var hud: CanvasLayer = $HUD
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	TranslationServer.set_locale("pl")
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Handles camera movement with mouse.
@@ -21,7 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if camera_ray.is_colliding():
 			var target := camera_ray.get_collider()
 			if target.has_method("interact"):
-				target.interact()
+				target.interact(self)
 
 func _physics_process(delta: float) -> void:
 	# Handles gravity.
@@ -39,3 +44,6 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+func show_message(text: String) -> void:
+	hud.show_message(text)

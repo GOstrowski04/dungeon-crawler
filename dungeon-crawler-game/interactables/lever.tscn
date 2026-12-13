@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bidr2nmau5uhm"]
+
+[ext_resource type="Script" uid="uid://dfgusu75mliv3" path="res://interactables/lever.gd" id="1_1ij8w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ij8w"]
+size = Vector3(0.1, 0.1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+albedo_color = Color(1.8289685e-06, 0.828295, 0.69822246, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ym1m"]
+size = Vector3(0.1, 0.1, 0.45)
+
+[node name="Lever" type="StaticBody3D" unique_id=1135703021]
+transform = Transform3D(1, 0, 0, 0, 0.66913056, 0.74314487, 0, -0.74314487, 0.66913056, 0, 0, 0)
+script = ExtResource("1_1ij8w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=426892969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.450581e-09, 0.225)
+shape = SubResource("BoxShape3D_1ij8w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=236394048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.225)
+material_override = SubResource("StandardMaterial3D_rkbax")
+mesh = SubResource("BoxMesh_7ym1m")

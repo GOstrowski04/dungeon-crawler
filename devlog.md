@@ -15,10 +15,23 @@ At first I've tried doing a simple rotation + position change in the method, due
 changed the position of `CollisionShape3D` and `MeshInstance3D`, but left the root Door `StaticBody3D` node unchanged, which resulted in the Door node's origin point being on the edge of the door, and it made the script much simpler - it only required the rotation at that point.
 
 Opening the door looked instant with this implementation, so instead of doing a simple `rotate_y` method I've used a `Tween` object, which in Godot is used for making 'animations requiring a numerical property to be 
-interpolated over a range of values' ([Godot Docs: Tween](https://docs.godotengine.org/en/4.7/classes/class_tween.html)). The result ended up being the door having an opening animation. The line of code ended up being `get_tree().create_tween().tween_property(self, "rotation", Vector3(0, deg_to_rad(90),0), 0.75).as_relative()`. Explanation of parameters:
+interpolated over a range of values' ([Godot Docs: Tween](https://docs.godotengine.org/en/4.7/classes/class_tween.html)). The result ended up being the door having an opening animation. The line of code ended up being `create_tween().tween_property(self, "rotation", Vector3(0, deg_to_rad(90),0), 0.75).as_relative()`. Explanation of parameters:
 - `self` refers to the object being changed, in this case it's the root Door `StaticBody3D` node
 - `"rotation"` refers to the value being changed, in this case its rotation value `Vector3(x,y,z)`, other examples could be `color` or `scale`
 - `Vector3(0, deg_to_rad(90),0)` refers to the target value, in this case its rotation by 90 degrees on the Y axis
 - `0.75` refers to time it takes for the value to change to its target, in this case it's 0.75s which results in the animation lasting that long.
 
 The `as_relative()` makes the tween add 90 degrees to the door's current Y rotation, instead of rotating it to exactly 90 degrees.
+
+## 2026-12-13
+Added a Pixelify Sans font for the text.
+### Door
+Added an option for a door to be locked with exported variable `required_key` that doesn't allow the player to open the door if they don't have a key. For now the key is just a simple flag in the player script, however it will be changed into and actual key item in the near future with the full inventory system.
+### Key
+An interactable object that changes the player's `has_key` variable to true, allowing them to open locked doors. For now it's just a simple flag, in the future it will function as a key item and only be able to open specific doors requiring it. When picked up, the script calls `queue_free()` which removes the key object from the map.
+### Gate and Lever
+Works similarly to a door, but the player can't interact with it. Instead, there is a lever object which sends a `signal` to it when interacted with, telling it to open the gate. Thanks to the fact the signal is using a signal instead of a reference to the gate object, it can not only be used for multiple different gate objects, but also for activating other actions, such as possibly traps.
+### UI
+First HUD element was also added - messages. A text message appears at the top of the screen, it's content depends on interaction - for example trying to interact with a locked door shows a message saying that a key is required.
+### Localization
+A CSV file was created with english and polish language for the text, allowing the player to change it in the future.

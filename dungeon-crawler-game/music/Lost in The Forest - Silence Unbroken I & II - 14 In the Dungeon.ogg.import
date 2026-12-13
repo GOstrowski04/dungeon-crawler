@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://desrpfudjg8k0"
+path="res://.godot/imported/Lost in The Forest - Silence Unbroken I & II - 14 In the Dungeon.ogg-b44ac6fa14f009e076673e0f7bfbac65.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/Lost in The Forest - Silence Unbroken I & II - 14 In the Dungeon.ogg"
+dest_files=["res://.godot/imported/Lost in The Forest - Silence Unbroken I & II - 14 In the Dungeon.ogg-b44ac6fa14f009e076673e0f7bfbac65.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,8 +1,12 @@
 extends StaticBody3D
 
 var _is_open := false
+@export var needs_key := false
 
-func interact() -> void:
+func interact(player: Node) -> void:
 	if not _is_open:
-		get_tree().create_tween().tween_property(self, "rotation", Vector3(0, deg_to_rad(90),0), 0.75).as_relative()
-		_is_open = true
+		if not needs_key or player.has_key:
+			create_tween().tween_property(self, "rotation", Vector3(0, deg_to_rad(90),0), 0.75).as_relative()
+			_is_open = true
+		else:
+			player.show_message("MSG_NEEDS_KEY")
