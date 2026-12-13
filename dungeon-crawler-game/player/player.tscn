@@ -14,3 +14,6 @@ shape = SubResource("CapsuleShape3D_ff44n")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=2069427917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56891924, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=921241500]
+target_position = Vector3(0, 0, -1.5)

@@ -2,30 +2,33 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
 @export var mouse_sensitivity := 0.0015
 @onready var camera: Camera3D = $Camera3D
-
+@onready var camera_ray: RayCast3D = $Camera3D/RayCast3D
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Handles camera movement with mouse.
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.screen_relative.x * mouse_sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x - event.screen_relative.y * mouse_sensitivity, -1.2, 1.2)
+	
+	# Handles interaction.
+	if event.is_action_pressed("interact"):
+		if camera_ray.is_colliding():
+			var target := camera_ray.get_collider()
+			if target.has_method("interact"):
+				target.interact()
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	# Handles gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	
+	# Handles horizontal movement.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:

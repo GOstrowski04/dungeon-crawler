@@ -1,12 +1,26 @@
 [gd_scene format=3 uid="uid://b0145duk3q1u4"]
 
 [ext_resource type="PackedScene" uid="uid://csntk6x5j5j5a" path="res://player/player.tscn" id="1_2wffs"]
+[ext_resource type="PackedScene" uid="uid://b1huewemtay5t" path="res://interactables/door.tscn" id="1_cktaq"]
 
 [node name="Node3D" type="Node3D" unique_id=420654682]
+
+[node name="Door" parent="." unique_id=503610575 instance=ExtResource("1_cktaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -4.5358715)
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=709048090]
 use_collision = true
 size = Vector3(10, 0.1, 10)
 
-[node name="Node3D" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
+[node name="Player" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7474864, 0)
+
+[node name="WallWest" type="CSGBox3D" parent="." unique_id=378028514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0.79955995, 0)
+use_collision = true
+size = Vector3(0.1, 1.5, 10)
+
+[node name="WallEast" type="CSGBox3D" parent="." unique_id=986618145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0.8, 0)
+use_collision = true
+size = Vector3(0.1, 1.5, 10)
