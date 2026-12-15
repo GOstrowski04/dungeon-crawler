@@ -35,3 +35,10 @@ Works similarly to a door, but the player can't interact with it. Instead, there
 First HUD element was also added - messages. A text message appears at the top of the screen, it's content depends on interaction - for example trying to interact with a locked door shows a message saying that a key is required.
 ### Localization
 A CSV file was created with english and polish language for the text, allowing the player to change it in the future.
+
+## 2026-12-14
+Implemented a part of inventory system - owned key is no longer determined by a single flag, instead I've createda generic pickup item scene with a script, which can be reused by any item available for picking up by player by creating an inherited scene with its own collision shape and mesh.
+A resource called `ItemData` was created, which is used for defining items that can go into player's inventory. `ItemData` contains: `type` (enum defining the type of the item, for example a weapon or a key item), `id`, `name`, `description`, `icon` and `model` which is going to be shown in the menu for it. Name and description both point to a key in the translation .csv file.
+An `Inventory` node was created and it serves as the system for player's inventory. It stores an array for items the player has picked up and a dictionary for the amount of each consumable item.
+A change in the `Door` script - now it uses an ItemData for the required key, that way each door can require a different key to open it.
+A `pickup`'s static body node was changed to `Area3D`, that way it doesn't collide with the player and doesn't block movement.

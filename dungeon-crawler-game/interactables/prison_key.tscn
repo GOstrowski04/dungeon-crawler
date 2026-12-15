@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://wgday303s60g"]
+
+[ext_resource type="PackedScene" uid="uid://c1s6pvd2w7jyf" path="res://interactables/pickup.tscn" id="1_vnotk"]
+[ext_resource type="Resource" uid="uid://vgxoer3c2snx" path="res://items/key items/prison_key.tres" id="2_s3mki"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnotk"]
+size = Vector3(0.3, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnotk"]
+albedo_color = Color(1, 0.7607843, 0.2, 1)
+metallic = 1.0
+roughness = 0.61
+
+[sub_resource type="BoxMesh" id="BoxMesh_s3mki"]
+size = Vector3(0.3, 0.1, 0.1)
+
+[node name="Prison key" unique_id=618738423 instance=ExtResource("1_vnotk")]
+item_data = ExtResource("2_s3mki")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=234521764]
+shape = SubResource("BoxShape3D_vnotk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=912813773]
+material_override = SubResource("StandardMaterial3D_vnotk")
+mesh = SubResource("BoxMesh_s3mki")

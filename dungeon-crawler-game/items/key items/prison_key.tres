@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://vgxoer3c2snx"]
+
+[ext_resource type="Texture2D" uid="uid://7qeo0anl4x8u" path="res://icon.svg" id="1_bjkk1"]
+[ext_resource type="Script" uid="uid://bn0i31f6xgoi5" path="res://item_data.gd" id="1_s6dro"]
+[ext_resource type="PackedScene" uid="uid://liu6ali204qc" path="res://items/key items/models/key_model.tscn" id="2_tsfrc"]
+
+[resource]
+script = ExtResource("1_s6dro")
+id = "prison_key"
+name = "KEY_ITEM_PRISON_KEY"
+description = "KEY_ITEM_PRISON_KEY_DESC"
+icon = ExtResource("1_bjkk1")
+type = 2
+model = ExtResource("2_tsfrc")
+metadata/_custom_type_script = "uid://bn0i31f6xgoi5"

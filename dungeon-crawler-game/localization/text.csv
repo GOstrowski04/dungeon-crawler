@@ -1,3 +1,5 @@
 keys,en,pl
 MSG_NEEDS_KEY,You need a key to open this door.,Potrzebujesz klucza żeby otworzyć te drzwi.
-MSG_KEY_PICKED_UP,You picked up a key.,Podniesiono klucz.
+MSG_PICKED_UP,You picked up: %s,Podniesiono: %s
+KEY_ITEM_PRISON_KEY,Prison key,Klucz do więzienia
+KEY_ITEM_PRISON_KEY_DESC,The key to the door connecting the prison to the rest of the keep.,Klucz do drzwi łączących więzienie z resztą zamku.

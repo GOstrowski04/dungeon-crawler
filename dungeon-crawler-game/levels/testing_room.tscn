@@ -1,22 +1,20 @@
 [gd_scene format=3 uid="uid://b0145duk3q1u4"]
 
 [ext_resource type="PackedScene" uid="uid://csntk6x5j5j5a" path="res://player/player.tscn" id="1_2wffs"]
-[ext_resource type="PackedScene" uid="uid://c1s6pvd2w7jyf" path="res://interactables/key.tscn" id="1_ckis8"]
 [ext_resource type="PackedScene" uid="uid://b1huewemtay5t" path="res://interactables/door.tscn" id="1_cktaq"]
+[ext_resource type="Resource" uid="uid://vgxoer3c2snx" path="res://items/key items/prison_key.tres" id="2_g4txt"]
 [ext_resource type="PackedScene" uid="uid://b2mpalwdwr62n" path="res://interactables/gate.tscn" id="4_xiqkm"]
 [ext_resource type="PackedScene" uid="uid://bidr2nmau5uhm" path="res://interactables/lever.tscn" id="5_dxcyw"]
+[ext_resource type="PackedScene" uid="uid://wgday303s60g" path="res://interactables/prison_key.tscn" id="6_g4txt"]
 
 [node name="Node3D" type="Node3D" unique_id=420654682]
-
-[node name="Key" parent="." unique_id=902939151 instance=ExtResource("1_ckis8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8917146, 0.36477792, -4.8435144)
 
 [node name="Door" parent="." unique_id=503610575 instance=ExtResource("1_cktaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7223828, 1.2, -4.5358715)
 
 [node name="LockedDoor" parent="." unique_id=1381531467 instance=ExtResource("1_cktaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4383097, 1.2, -4.5358715)
-needs_key = true
+required_key = ExtResource("2_g4txt")
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=709048090]
 use_collision = true
@@ -43,5 +41,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 3.841)
 
 [node name="Lever" parent="." unique_id=1135703021 instance=ExtResource("5_dxcyw")]
 transform = Transform3D(-0.040762857, -0.748715, 0.66163766, -0.0019741773, 0.66224706, 0.7492829, -0.99916685, 0.029236704, -0.028473187, -4.9123545, 1.1605723, 0.024302006)
+
+[node name="Prison key" parent="." unique_id=618738423 instance=ExtResource("6_g4txt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.186876, 0.09999971, -4.8565116)
 
 [connection signal="pulled" from="Lever" to="Gate" method="open"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://51jq5hl18da5" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="PackedScene" uid="uid://dicasnkal1g5b" path="res://GUI/hud.tscn" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://cp57mddvstrp8" path="res://player/inventory.gd" id="3_g1dw6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ff44n"]
 
@@ -17,4 +18,8 @@ shape = SubResource("CapsuleShape3D_ff44n")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56891924, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=921241500]
-target_position = Vector3(0, 0, -1.5)
+target_position = Vector3(0, 0, -1.75)
+collide_with_areas = true
+
+[node name="Inventory" type="Node" parent="." unique_id=608396097]
+script = ExtResource("3_g1dw6")

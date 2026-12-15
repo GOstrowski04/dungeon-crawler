@@ -3,11 +3,11 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 @export var mouse_sensitivity := 0.0015
-@export var has_key := false
 
 @onready var camera: Camera3D = $Camera3D
 @onready var camera_ray: RayCast3D = $Camera3D/RayCast3D
 @onready var hud: CanvasLayer = $HUD
+@onready var inventory: Inventory = $Inventory
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
