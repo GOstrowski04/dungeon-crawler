@@ -45,3 +45,5 @@ A `pickup`'s static body node was changed to `Area3D`, that way it doesn't colli
 
 ## 2026-12-16
 Implemented a consumable system for the inventory and added a potion resource, potions restore health and mana based on assigned values.
+## 2026-12-17
+Added a pause menu activated by `ESC` during gameplay. It pauses the rest of the game (blocks inputs and stops physics) and has three buttons. Continue unpauses the game(can also be done with pressing `ESC` again), Settings opens the settings menu(not done yet), quit button closes the game(it will move to main menu later). Buttons can grab focus from keyboard and gamepad inputs.

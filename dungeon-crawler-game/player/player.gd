@@ -16,9 +16,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Handles camera movement with mouse.
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.screen_relative.x * mouse_sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x - event.screen_relative.y * mouse_sensitivity, -1.2, 1.2)
 	

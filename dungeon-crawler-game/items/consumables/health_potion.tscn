@@ -12,7 +12,7 @@ size = Vector3(0.2, 0.4, 0.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_vml6g"]
 size = Vector3(0.2, 0.4, 0.2)
 
-[node name="Small_health_potion_pickup" unique_id=618738423 instance=ExtResource("1_aeqna")]
+[node name="SmalHealthPotionPickup" unique_id=618738423 instance=ExtResource("1_aeqna")]
 item_data = ExtResource("2_sf7yx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=481181648]

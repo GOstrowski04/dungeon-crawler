@@ -14,7 +14,7 @@ roughness = 0.61
 [sub_resource type="BoxMesh" id="BoxMesh_s3mki"]
 size = Vector3(0.3, 0.1, 0.1)
 
-[node name="Prison key" unique_id=618738423 instance=ExtResource("1_vnotk")]
+[node name="PrisonKey" unique_id=618738423 instance=ExtResource("1_vnotk")]
 item_data = ExtResource("2_s3mki")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=234521764]

@@ -28,3 +28,7 @@ health = NodePath("../Health")
 
 [node name="Health" type="Node" parent="." unique_id=1837184289]
 script = ExtResource("4_yw30f")
+
+[node name="Mana" type="Node" parent="." unique_id=1505315113]
+
+[node name="Stats" type="Node" parent="." unique_id=844936951]

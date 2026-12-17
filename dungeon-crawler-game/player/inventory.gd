@@ -29,7 +29,8 @@ func use_item(item: ConsumableData) -> void:
 		print("Can't use the item")
 		return
 	else:
+		var item_data: ItemData = item
 		health.heal(item.health_restored)
 		# here mana restore
-		consumables[item] -= 1
+		consumables[item_data] -= 1
 		inventory_changed.emit(item)
