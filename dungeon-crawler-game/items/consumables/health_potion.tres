@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3 uid="uid://dqfpfpskoc7rx"]
+
+[ext_resource type="Script" uid="uid://bnf76v83t44u8" path="res://consumable_data.gd" id="1_w7rjs"]
+
+[resource]
+script = ExtResource("1_w7rjs")
+health_restored = 10
+id = "small_health_potion"
+name = "CONSUMABLE_SMALL_HEALTH_POTION"
+description = "CONSUMABLE_SMALL_HEALTH_POTION_DESC"
+type = 3
+metadata/_custom_type_script = "uid://bnf76v83t44u8"

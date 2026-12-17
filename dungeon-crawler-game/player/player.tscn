@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://51jq5hl18da5" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="PackedScene" uid="uid://dicasnkal1g5b" path="res://GUI/hud.tscn" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://cp57mddvstrp8" path="res://player/inventory.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://dskj70lerl2wo" path="res://player/health.gd" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ff44n"]
 
@@ -21,5 +22,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56891924, 0)
 target_position = Vector3(0, 0, -1.75)
 collide_with_areas = true
 
-[node name="Inventory" type="Node" parent="." unique_id=608396097]
+[node name="Inventory" type="Node" parent="." unique_id=608396097 node_paths=PackedStringArray("health")]
 script = ExtResource("3_g1dw6")
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="." unique_id=1837184289]
+script = ExtResource("4_yw30f")

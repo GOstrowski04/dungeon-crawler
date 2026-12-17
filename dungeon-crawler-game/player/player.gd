@@ -8,6 +8,7 @@ const SPEED = 5.0
 @onready var camera_ray: RayCast3D = $Camera3D/RayCast3D
 @onready var hud: CanvasLayer = $HUD
 @onready var inventory: Inventory = $Inventory
+@onready var health: Health = $Health
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cmlfkt7ggtkfw"]
+
+[ext_resource type="PackedScene" uid="uid://c1s6pvd2w7jyf" path="res://interactables/pickup.tscn" id="1_aeqna"]
+[ext_resource type="Resource" uid="uid://dqfpfpskoc7rx" path="res://items/consumables/health_potion.tres" id="2_sf7yx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7rjs"]
+albedo_color = Color(0.042999983, 1, 0.00999999, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sf7yx"]
+size = Vector3(0.2, 0.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vml6g"]
+size = Vector3(0.2, 0.4, 0.2)
+
+[node name="Small_health_potion_pickup" unique_id=618738423 instance=ExtResource("1_aeqna")]
+item_data = ExtResource("2_sf7yx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=481181648]
+material_override = SubResource("StandardMaterial3D_w7rjs")
+mesh = SubResource("BoxMesh_sf7yx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1219772709]
+shape = SubResource("BoxShape3D_vml6g")

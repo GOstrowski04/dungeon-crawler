@@ -42,3 +42,6 @@ A resource called `ItemData` was created, which is used for defining items that 
 An `Inventory` node was created and it serves as the system for player's inventory. It stores an array for items the player has picked up and a dictionary for the amount of each consumable item.
 A change in the `Door` script - now it uses an ItemData for the required key, that way each door can require a different key to open it.
 A `pickup`'s static body node was changed to `Area3D`, that way it doesn't collide with the player and doesn't block movement.
+
+## 2026-12-16
+Implemented a consumable system for the inventory and added a potion resource, potions restore health and mana based on assigned values.

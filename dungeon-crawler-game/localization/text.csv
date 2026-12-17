@@ -1,5 +1,8 @@
 keys,en,pl
 MSG_NEEDS_KEY,You need a key to open this door.,Potrzebujesz klucza żeby otworzyć te drzwi.
 MSG_PICKED_UP,You picked up: %s,Podniesiono: %s
+MSG_NO_CONSUMABLE,You don't have this item., Nie masz tego przedmiotu.
 KEY_ITEM_PRISON_KEY,Prison key,Klucz do więzienia
 KEY_ITEM_PRISON_KEY_DESC,The key to the door connecting the prison to the rest of the keep.,Klucz do drzwi łączących więzienie z resztą zamku.
+CONSUMABLE_SMALL_HEALTH_POTION,Small health potion,Mała mikstura życia
+CONSUMABLE_SMALL_HEALTH_POTION_DESC, Potion that restores 10 health points., Mikstura przywracająca 10 punktów życia.
