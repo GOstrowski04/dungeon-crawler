@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dicasnkal1g5b" path="res://GUI/hud.tscn" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://cp57mddvstrp8" path="res://player/inventory.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://dskj70lerl2wo" path="res://player/health.gd" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://dfhab50mm5wew" path="res://player/mana.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://u1w86qjpqlso" path="res://player/stats.gd" id="6_g6k8r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ff44n"]
 
@@ -30,5 +32,8 @@ health = NodePath("../Health")
 script = ExtResource("4_yw30f")
 
 [node name="Mana" type="Node" parent="." unique_id=1505315113]
+script = ExtResource("5_qjkh3")
 
-[node name="Stats" type="Node" parent="." unique_id=844936951]
+[node name="Stats" type="Node" parent="." unique_id=844936951 node_paths=PackedStringArray("health")]
+script = ExtResource("6_g6k8r")
+health = NodePath("../Health")

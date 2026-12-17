@@ -5,6 +5,7 @@ signal inventory_changed(item: ItemData)
 var unlocked_items: Array[ItemData] = []
 var consumables: Dictionary[ItemData, int] = {}
 @export var health: Health
+@export var mana: Mana
 
 func has_item(item: ItemData) -> bool:
 	if item.type == ItemData.Type.CONSUMABLE:
@@ -25,12 +26,12 @@ func add_item(item: ItemData) -> void:
 		push_warning("Player already owns this item.")
 
 func use_item(item: ConsumableData) -> void:
-	if not has_item(item) or (item.health_restored > 0 and health.current_health == health.max_health):
+	if not has_item(item) or (item.health_restored > 0 and health.current_health == health.max_health) or (item.mana_restored > 0 and mana.current_mana == mana.max_mana):
 		print("Can't use the item")
 		return
 	else:
 		var item_data: ItemData = item
 		health.heal(item.health_restored)
-		# here mana restore
+		mana.restore(item.mana_restored)
 		consumables[item_data] -= 1
 		inventory_changed.emit(item)
