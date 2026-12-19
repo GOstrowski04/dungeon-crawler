@@ -9,7 +9,8 @@ const SPEED = 5.0
 @onready var hud: CanvasLayer = $HUD
 @onready var inventory: Inventory = $Inventory
 @onready var health: Health = $Health
-
+@onready var mana: Mana = $Mana
+@onready var stats: Stats = $Stats
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	TranslationServer.set_locale("pl")

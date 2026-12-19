@@ -1,4 +1,6 @@
 extends Node
+class_name Stats
+
 enum Type {PHYS_ATK, PHYS_DEF, MAG_ATK, MAG_DEF}
 var player_level: int
 var player_exp: int
@@ -7,7 +9,7 @@ var stat_data: Dictionary[Type, Stat] = {}
 @export var mana: Mana
 signal stat_exp_changed(stat_type: Type, stat_exp: int)
 signal stat_level_changed(stat_type: Type, stat_level: int)
-signal player_exp_changed(player_exp: int)
+signal player_exp_changed(player_exp: int, next_level_exp: int)
 signal player_level_changed(player_level: int)
 
 class Stat:
@@ -56,15 +58,15 @@ func add_player_exp(value: int) -> void:
 		return
 	var levels_gained: bool = false
 	self.player_exp += value
-	while player_exp >= self._get_next_player_exp():
-				self.player_exp -= self._get_next_player_exp()
+	while player_exp >= self.get_next_player_exp():
+				self.player_exp -= self.get_next_player_exp()
 				health.increase_max(floori(2*pow(1.75, self.player_level-1)))
 				mana.increase_max(floori(2*pow(1.3, self.player_level-1)))
 				self.player_level += 1
 				levels_gained = true
-	player_exp_changed.emit(value)
 	if levels_gained:
 		player_level_changed.emit(self.player_level)
+	player_exp_changed.emit(self.player_exp, self.get_next_player_exp())
 
-func _get_next_player_exp() -> int:
+func get_next_player_exp() -> int:
 		return floori(10 * (pow(1.6, self.player_level-1)))

@@ -12,8 +12,6 @@
 [node name="Player" type="CharacterBody3D" unique_id=367584321]
 script = ExtResource("1_oul6g")
 
-[node name="HUD" parent="." unique_id=113396407 instance=ExtResource("2_rkbax")]
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1202981938]
 shape = SubResource("CapsuleShape3D_ff44n")
 
@@ -24,9 +22,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56891924, 0)
 target_position = Vector3(0, 0, -1.75)
 collide_with_areas = true
 
-[node name="Inventory" type="Node" parent="." unique_id=608396097 node_paths=PackedStringArray("health")]
+[node name="Inventory" type="Node" parent="." unique_id=608396097 node_paths=PackedStringArray("health", "mana")]
 script = ExtResource("3_g1dw6")
 health = NodePath("../Health")
+mana = NodePath("../Mana")
 
 [node name="Health" type="Node" parent="." unique_id=1837184289]
 script = ExtResource("4_yw30f")
@@ -34,6 +33,21 @@ script = ExtResource("4_yw30f")
 [node name="Mana" type="Node" parent="." unique_id=1505315113]
 script = ExtResource("5_qjkh3")
 
-[node name="Stats" type="Node" parent="." unique_id=844936951 node_paths=PackedStringArray("health")]
+[node name="Stats" type="Node" parent="." unique_id=844936951 node_paths=PackedStringArray("health", "mana")]
 script = ExtResource("6_g6k8r")
 health = NodePath("../Health")
+mana = NodePath("../Mana")
+
+[node name="HUD" parent="." unique_id=113396407 instance=ExtResource("2_rkbax")]
+
+[node name="Bars" parent="HUD" index="2" unique_id=1958814453 node_paths=PackedStringArray("health", "mana", "stats")]
+health = NodePath("../../Health")
+mana = NodePath("../../Mana")
+stats = NodePath("../../Stats")
+
+[connection signal="health_changed" from="Health" to="HUD/Bars" method="_update_health_bar"]
+[connection signal="mana_changed" from="Mana" to="HUD/Bars" method="_update_mana_bar"]
+[connection signal="player_exp_changed" from="Stats" to="HUD/Bars" method="_update_level_bar"]
+[connection signal="player_level_changed" from="Stats" to="HUD/Bars" method="_update_level_label"]
+
+[editable path="HUD"]

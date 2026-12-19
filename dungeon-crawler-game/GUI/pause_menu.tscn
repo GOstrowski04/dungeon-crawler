@@ -8,6 +8,7 @@ bg_color = Color(0.017333321, 0.0048, 0.08, 0.4)
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=129820376]
 process_mode = 3
+layer = 3
 visible = false
 script = ExtResource("1_aj5rh")
 

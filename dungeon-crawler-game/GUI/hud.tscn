@@ -1,12 +1,104 @@
 [gd_scene format=3 uid="uid://dicasnkal1g5b"]
 
 [ext_resource type="Script" uid="uid://dpl0rlqxn2uro" path="res://hud.gd" id="1_15n47"]
+[ext_resource type="Texture2D" uid="uid://bbx2tr2qxtdyy" path="res://circle.tres" id="2_36ch1"]
+[ext_resource type="Shader" uid="uid://ytgchdkdcdyq" path="res://GUI/hud.gdshader" id="2_niwoe"]
+[ext_resource type="Script" uid="uid://uh2o2jgmfjyt" path="res://GUI/bars.gd" id="2_xjlf2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rkbax"]
 font_size = 32
 font_color = Color(0.84, 0.84, 0.33599997, 1)
 outline_size = 1
 outline_color = Color(0.84, 0.714, 0.33599997, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_niwoe"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0.1254902, 0, 0.81960785)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.14509805, 0, 1)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjlf2"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.26049995, 1, 0.13, 0.5019608)
+border_width_right = 2
+border_color = Color(0.44313726, 0.74509805, 0.4392157, 1)
+corner_detail = 6
+
+[sub_resource type="SystemFont" id="SystemFont_niwoe"]
+font_names = PackedStringArray("Sans-Serif")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3herd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_bottom_right = 37
+corner_radius_bottom_left = 37
+corner_detail = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_36ch1"]
+shader = ExtResource("2_niwoe")
+shader_parameter/fill = 0.7150000339625
+shader_parameter/amplitude = 0.0190000009025
+shader_parameter/frequency = 3.46000016435
+shader_parameter/speed = 1.7570000834575
+shader_parameter/color = Color(0.24705882, 0.18039216, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8uld"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.6, 0.8, 0.8, 0.1254902)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 0.8, 0.8, 1)
+corner_radius_bottom_right = 37
+corner_radius_bottom_left = 37
+corner_detail = 5
+
+[sub_resource type="SystemFont" id="SystemFont_xjlf2"]
+font_names = PackedStringArray("Liberation Sans")
+subpixel_positioning = 0
+
+[sub_resource type="Gradient" id="Gradient_15n47"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.972973, 1)
+colors = PackedColorArray(0.54901963, 0.8117647, 0.23137255, 1, 0.55, 0.4277167, 0.23100002, 1, 0.18, 0.11100001, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_23g44"]
+gradient = SubResource("Gradient_15n47")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.4955357, 0.5)
+fill_to = Vector2(0.83928573, 0.14732143)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jqtsq"]
+gradient = SubResource("Gradient_15n47")
+width = 200
+height = 200
+fill = 1
+fill_from = Vector2(0.4955357, 0.5)
+fill_to = Vector2(0.83928573, 0.14732143)
+
+[sub_resource type="SystemFont" id="SystemFont_r8uld"]
+font_names = PackedStringArray("sans-serif")
+subpixel_positioning = 0
 
 [node name="HUD" type="CanvasLayer" unique_id=113396407]
 script = ExtResource("1_15n47")
@@ -26,5 +118,147 @@ horizontal_alignment = 1
 [node name="Timer" type="Timer" parent="." unique_id=1500872789]
 wait_time = 3.0
 one_shot = true
+
+[node name="Bars" type="Control" parent="." unique_id=1958814453]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_xjlf2")
+
+[node name="HealthBar" type="ProgressBar" parent="Bars" unique_id=630366931]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 87.0
+offset_top = 25.5
+offset_right = 510.0
+offset_bottom = 92.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_niwoe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xjlf2")
+value = 54.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Bars/HealthBar" unique_id=1723678121]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.846634, 0.99999994, 0.86290026, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_niwoe")
+theme_override_font_sizes/font_size = 48
+text = "15 / 200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaBar" type="Panel" parent="Bars" unique_id=1571109247]
+clip_children = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = 123.0
+offset_right = 116.0
+offset_bottom = 461.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3herd")
+
+[node name="ColorRect" type="ColorRect" parent="Bars/ManaBar" unique_id=243121729]
+material = SubResource("ShaderMaterial_36ch1")
+layout_mode = 0
+offset_top = -10.0
+offset_right = 73.0
+offset_bottom = 338.0
+color = Color(0.24705882, 0.18039216, 1, 1)
+
+[node name="Panel" type="Panel" parent="Bars/ManaBar/ColorRect" unique_id=519914351]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 73.0
+offset_bottom = 348.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r8uld")
+
+[node name="ManaLabel" type="Label" parent="Bars/ManaBar" unique_id=1061255285]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -72.5
+offset_right = 20.0
+offset_bottom = 72.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_xjlf2")
+theme_override_font_sizes/font_size = 32
+text = "15
+⎯
+20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Circle" type="TextureRect" parent="Bars" unique_id=2013081351]
+self_modulate = Color(0.14548278, 0.032913644, 0, 1)
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 143.0
+texture = SubResource("GradientTexture2D_23g44")
+
+[node name="LevelCircle" type="TextureProgressBar" parent="Bars/Circle" unique_id=1453567759]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 50.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("2_36ch1")
+texture_progress = SubResource("GradientTexture2D_jqtsq")
+
+[node name="LevelLabel" type="Label" parent="Bars/Circle/LevelCircle" unique_id=1244798674]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.865, 0.45999998, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_r8uld")
+theme_override_font_sizes/font_size = 64
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="hide_message"]
