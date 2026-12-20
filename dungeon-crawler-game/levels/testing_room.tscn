@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bidr2nmau5uhm" path="res://interactables/lever.tscn" id="5_dxcyw"]
 [ext_resource type="Texture2D" uid="uid://bmr5v25550ibb" path="res://textures/bricks_floor.png" id="5_emsha"]
 [ext_resource type="PackedScene" uid="uid://wgday303s60g" path="res://interactables/prison_key.tscn" id="6_g4txt"]
+[ext_resource type="Resource" uid="uid://dqfpfpskoc7rx" path="res://items/consumables/health_potion.tres" id="8_08ddl"]
 [ext_resource type="PackedScene" uid="uid://cmlfkt7ggtkfw" path="res://items/consumables/health_potion.tscn" id="8_f1016"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yney3"]
@@ -56,6 +57,7 @@ material = SubResource("StandardMaterial3D_yney3")
 
 [node name="Player" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992136, 0)
+health_potion = ExtResource("8_08ddl")
 
 [node name="WallWest" type="CSGBox3D" parent="." unique_id=378028514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.961236, 1.4494528, -0.0019497871)
@@ -108,4 +110,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9959345, 0.14386377, -1.790
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=465212152]
 environment = SubResource("Environment_emsha")
 
+[connection signal="died" from="Player/Health" to="PauseMenu" method="_on_quit_button_pressed"]
 [connection signal="pulled" from="Lever" to="Gate" method="open"]
+
+[editable path="Player"]
+[editable path="Player/HUD"]

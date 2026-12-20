@@ -1,8 +1,9 @@
 extends CharacterBody3D
 
 
-const SPEED = 5.0
+const SPEED = 4.0
 @export var mouse_sensitivity := 0.0015
+@export var health_potion: ConsumableData
 
 @onready var camera: Camera3D = $Camera3D
 @onready var camera_ray: RayCast3D = $Camera3D/RayCast3D
@@ -27,6 +28,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var target := camera_ray.get_collider()
 			if target.has_method("interact"):
 				target.interact(self)
+	if event.is_action_pressed("use_item"):
+		inventory.use_item(health_potion)
 
 func _physics_process(delta: float) -> void:
 	# Handles gravity.

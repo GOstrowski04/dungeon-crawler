@@ -5,8 +5,10 @@ enum Type {PHYS_ATK, PHYS_DEF, MAG_ATK, MAG_DEF}
 var player_level: int
 var player_exp: int
 var stat_data: Dictionary[Type, Stat] = {}
+
 @export var health: Health
 @export var mana: Mana
+
 signal stat_exp_changed(stat_type: Type, stat_exp: int)
 signal stat_level_changed(stat_type: Type, stat_level: int)
 signal player_exp_changed(player_exp: int, next_level_exp: int)
