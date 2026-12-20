@@ -6,6 +6,8 @@ KEY_ITEM_PRISON_KEY,Prison key,Klucz do więzienia
 KEY_ITEM_PRISON_KEY_DESC,The key to the door connecting the prison to the rest of the keep.,Klucz do drzwi łączących więzienie z resztą zamku.
 CONSUMABLE_SMALL_HEALTH_POTION,Small health potion,Mała mikstura życia
 CONSUMABLE_SMALL_HEALTH_POTION_DESC, Potion that restores 10 health points., Mikstura przywracająca 10 punktów życia.
+WEAPON_DAGGER,Dagger,Sztylet
+WEAPON_DAGGER_DESC,Dagger description, Opis sztyletu
 BTN_CONTINUE,Continue,Kontynuuj
 BTN_SETTINGS,Settings,Opcje
 BTN_QUIT,Quit, Wyjdź

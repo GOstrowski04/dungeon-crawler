@@ -3,14 +3,41 @@
 [ext_resource type="PackedScene" uid="uid://csntk6x5j5j5a" path="res://player/player.tscn" id="1_2wffs"]
 [ext_resource type="PackedScene" uid="uid://b1huewemtay5t" path="res://interactables/door.tscn" id="1_cktaq"]
 [ext_resource type="PackedScene" uid="uid://5fkqp8jxgmt1" path="res://GUI/pause_menu.tscn" id="1_jqnks"]
+[ext_resource type="PackedScene" uid="uid://nhviju0630d7" path="res://interactables/dagger.tscn" id="1_na3sx"]
 [ext_resource type="Resource" uid="uid://vgxoer3c2snx" path="res://items/key items/prison_key.tres" id="2_g4txt"]
 [ext_resource type="Material" uid="uid://bnm5osvb534as" path="res://textures/mossy_bricks.tres" id="4_ksw38"]
 [ext_resource type="PackedScene" uid="uid://b2mpalwdwr62n" path="res://interactables/gate.tscn" id="4_xiqkm"]
 [ext_resource type="PackedScene" uid="uid://bidr2nmau5uhm" path="res://interactables/lever.tscn" id="5_dxcyw"]
+[ext_resource type="Texture2D" uid="uid://bmr5v25550ibb" path="res://textures/bricks_floor.png" id="5_emsha"]
 [ext_resource type="PackedScene" uid="uid://wgday303s60g" path="res://interactables/prison_key.tscn" id="6_g4txt"]
 [ext_resource type="PackedScene" uid="uid://cmlfkt7ggtkfw" path="res://items/consumables/health_potion.tscn" id="8_f1016"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yney3"]
+albedo_texture = ExtResource("5_emsha")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emsha"]
+albedo_texture = ExtResource("5_emsha")
+uv1_scale = Vector3(0.2, 1, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wqqh"]
+
+[sub_resource type="Sky" id="Sky_na3sx"]
+sky_material = SubResource("ProceduralSkyMaterial_0wqqh")
+
+[sub_resource type="Environment" id="Environment_emsha"]
+background_mode = 2
+sky = SubResource("Sky_na3sx")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.85
+
 [node name="Node3D" type="Node3D" unique_id=420654682]
+
+[node name="Dagger" parent="." unique_id=618738423 instance=ExtResource("1_na3sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6528044, 0.6046419, 1.4017897)
+
+[node name="PrisonKey" parent="." unique_id=1036520982 instance=ExtResource("6_g4txt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2035089, 0.28351772, 0)
 
 [node name="PauseMenu" parent="." unique_id=129820376 instance=ExtResource("1_jqnks")]
 
@@ -18,13 +45,14 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7223828, 1.2, -4.5358715)
 
 [node name="LockedDoor" parent="." unique_id=1381531467 instance=ExtResource("1_cktaq")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.95, 1.4, -1.318)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 1.4, -1.3843055)
 required_key = ExtResource("2_g4txt")
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=709048090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017028332, -0.0061364174, 0.3233881)
 use_collision = true
 size = Vector3(10, 0.1, 9.376465)
+material = SubResource("StandardMaterial3D_yney3")
 
 [node name="Player" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992136, 0)
@@ -41,20 +69,11 @@ use_collision = true
 size = Vector3(0.1, 3.0673828, 3.3842773)
 material = ExtResource("4_ksw38")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1372225050]
-transform = Transform3D(0.0492621, -0.3806295, 0.9234146, 0.020276899, 0.9247276, 0.38008904, -0.99858004, 0, 0.053272013, 6.5188866, 5.7767763, 0)
-
 [node name="Gate" parent="." unique_id=1986788217 instance=ExtResource("4_xiqkm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 3.841)
 
 [node name="Lever" parent="." unique_id=1135703021 instance=ExtResource("5_dxcyw")]
 transform = Transform3D(-0.040762857, -0.748715, 0.66163766, -0.0019741773, 0.66224706, 0.7492829, -0.99916685, 0.029236704, -0.028473187, -4.9123545, 1.1605723, 0.024302006)
-
-[node name="Prison key" parent="." unique_id=618738423 instance=ExtResource("6_g4txt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.186876, 0.09999971, -4.8565116)
-
-[node name="Prison key2" parent="." unique_id=1590586760 instance=ExtResource("6_g4txt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.186876, 0.09999971, 2.2045455)
 
 [node name="WallEast2" type="CSGBox3D" parent="." unique_id=609963119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 1.584, -3)
@@ -66,9 +85,10 @@ material = ExtResource("4_ksw38")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.006, -0.4227366)
 use_collision = true
 size = Vector3(10, 0.1, 1.961731)
+material = SubResource("StandardMaterial3D_emsha")
 
 [node name="WallEast3" type="CSGBox3D" parent="." unique_id=1466488772]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.998488, 1.5836914, -1.3549001)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.998488, 1.5836914, -1.4725714)
 use_collision = true
 size = Vector3(0.1, 3.0673828, 9.997162)
 material = ExtResource("4_ksw38")
@@ -84,5 +104,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9959345, 0.14386377, -2.307
 
 [node name="Small_health_potion_pickup2" parent="." unique_id=552360884 instance=ExtResource("8_f1016")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9959345, 0.14386377, -1.7906364)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=465212152]
+environment = SubResource("Environment_emsha")
 
 [connection signal="pulled" from="Lever" to="Gate" method="open"]

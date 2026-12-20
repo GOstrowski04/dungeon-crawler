@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dicasnkal1g5b"]
 
-[ext_resource type="Script" uid="uid://dpl0rlqxn2uro" path="res://hud.gd" id="1_15n47"]
-[ext_resource type="Texture2D" uid="uid://bbx2tr2qxtdyy" path="res://circle.tres" id="2_36ch1"]
+[ext_resource type="Script" uid="uid://dpl0rlqxn2uro" path="res://GUI/hud.gd" id="1_15n47"]
+[ext_resource type="Texture2D" uid="uid://bbx2tr2qxtdyy" path="res://textures/circle.tres" id="2_36ch1"]
 [ext_resource type="Shader" uid="uid://ytgchdkdcdyq" path="res://GUI/hud.gdshader" id="2_niwoe"]
 [ext_resource type="Script" uid="uid://uh2o2jgmfjyt" path="res://GUI/bars.gd" id="2_xjlf2"]
 

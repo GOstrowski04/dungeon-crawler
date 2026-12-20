@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://nhviju0630d7"]
+
+[ext_resource type="PackedScene" uid="uid://c1s6pvd2w7jyf" path="res://interactables/pickup.tscn" id="1_y5ghu"]
+[ext_resource type="Resource" uid="uid://dranqaldgi2ul" path="res://items/dagger.tres" id="2_0wfxe"]
+[ext_resource type="PackedScene" uid="uid://lqul1dodh6np" path="res://dagger.glb" id="2_ifjkc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wfxe"]
+size = Vector3(0.3, 0.107, 0.836)
+
+[node name="Dagger" unique_id=618738423 instance=ExtResource("1_y5ghu")]
+item_data = ExtResource("2_0wfxe")
+
+[node name="dagger" parent="." index="0" unique_id=484748387 instance=ExtResource("2_ifjkc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1840362515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009301752, 0.14196777)
+shape = SubResource("BoxShape3D_0wfxe")

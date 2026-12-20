@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dranqaldgi2ul"]
+
+[ext_resource type="Texture2D" uid="uid://7qeo0anl4x8u" path="res://icon.svg" id="1_dvduw"]
+[ext_resource type="Script" uid="uid://dvpwiek5i38g1" path="res://item_data/weapon_data.gd" id="1_pvr75"]
+
+[resource]
+script = ExtResource("1_pvr75")
+damage = 1
+attack_speed = 1.0
+reach = 1.5
+id = "dagger"
+name = "WEAPON_DAGGER"
+description = "WEAPON_DAGGER_DESC"
+icon = ExtResource("1_dvduw")
+metadata/_custom_type_script = "uid://dvpwiek5i38g1"

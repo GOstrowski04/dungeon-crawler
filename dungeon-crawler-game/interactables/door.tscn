@@ -1,31 +1,17 @@
 [gd_scene format=3 uid="uid://b1huewemtay5t"]
 
 [ext_resource type="Script" uid="uid://dhci73qg7trqn" path="res://interactables/door.gd" id="1_8rerx"]
+[ext_resource type="PackedScene" uid="uid://4knncw5oiaad" path="res://door.glb" id="2_yney3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e68cg"]
-size = Vector3(1.9, 2.7, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_e68cg"]
-size = Vector3(1.9, 2.7, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8rerx"]
-size = Vector3(1.9, 0.2, 0.2)
+size = Vector3(1.9, 2.9, 0.2)
 
 [node name="Door" type="StaticBody3D" unique_id=503610575]
 script = ExtResource("1_8rerx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1384384759]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98889226, 0, 0)
 shape = SubResource("BoxShape3D_e68cg")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=363866173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
-mesh = SubResource("BoxMesh_e68cg")
-
-[node name="MetalBar1" type="MeshInstance3D" parent="." unique_id=942644068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.93133235, 0)
-mesh = SubResource("BoxMesh_8rerx")
-
-[node name="MetalBar2" type="MeshInstance3D" parent="." unique_id=470008249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, -0.931, 0)
-mesh = SubResource("BoxMesh_8rerx")
+[node name="door" parent="." unique_id=717033500 instance=ExtResource("2_yney3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1.4, 0)

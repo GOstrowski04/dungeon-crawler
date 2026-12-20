@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cvtg6a8svd25w" path="res://interactables/gate.gd" id="1_leocd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e68cg"]
-size = Vector3(1.5, 2.4, 0.1)
+size = Vector3(1.8, 2.4, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12dku"]
 albedo_color = Color(0.27752772, 0.27752772, 0.27752772, 1)
@@ -11,7 +11,7 @@ metallic = 1.0
 roughness = 0.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_e68cg"]
-size = Vector3(1.5, 2.4, 0.1)
+size = Vector3(2, 2.4, 0.1)
 
 [node name="Gate" type="StaticBody3D" unique_id=503610575]
 script = ExtResource("1_leocd")

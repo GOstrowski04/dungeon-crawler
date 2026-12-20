@@ -6,7 +6,7 @@ metallic = 1.0
 roughness = 0.61
 
 [sub_resource type="BoxMesh" id="BoxMesh_1lcpa"]
-size = Vector3(0.3, 0.1, 0.1)
+size = Vector3(0.4, 0.1, 0.2)
 
 [node name="Node3D" type="Node3D" unique_id=651798614]
 
