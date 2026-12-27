@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var focus_button: Button = $CenterContainer/PanelContainer/VBoxContainer/ContinueButton
 
 func open() -> void:
-	if not self.visible:
+	if not self.visible and not get_tree().paused:
 		get_tree().paused = true
 		focus_button.grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

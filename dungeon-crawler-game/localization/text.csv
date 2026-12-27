@@ -8,6 +8,18 @@ CONSUMABLE_SMALL_HEALTH_POTION,Small health potion,Mała mikstura życia
 CONSUMABLE_SMALL_HEALTH_POTION_DESC, Potion that restores 10 health points., Mikstura przywracająca 10 punktów życia.
 WEAPON_DAGGER,Dagger,Sztylet
 WEAPON_DAGGER_DESC,Dagger description, Opis sztyletu
+UI_LEVEL,Level,Poziom
+UI_HEALTH,Health,Życie
+UI_STATS,Stats,Statystyki
+UI_INVENTORY,Inventory,Ekwipunek
+UI_WEAPONS,Weapons,Broń
+UI_ARMOR,Armor,Zbroja
+UI_CONSUMABLES,Consumables,Użytkowe
+UI_KEY,Key items,Kluczowe
+UI_WEAPON_DMG,Damage,Obrażenia
+UI_WEAPON_SPEED,Attack Speed,Szybkość ataku
+UI_WEAPON_REACH,Reach,Zasięg
+UI_WEAPON_TYPE,Damage Type,Typ obrażeń
 BTN_CONTINUE,Continue,Kontynuuj
 BTN_SETTINGS,Settings,Opcje
 BTN_QUIT,Quit, Wyjdź

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0xhtrtdf336x"
+uid="uid://uhcbxlmxvqs"
 path.s3tc="res://.godot/imported/door_wood_retro.png-2759cc71811530bf99b6fb02ff2e5402.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "725802b1a197105c4966d03c08c47bb2"
 }
 
 [deps]

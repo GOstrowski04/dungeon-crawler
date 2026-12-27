@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://5fkqp8jxgmt1" path="res://GUI/pause_menu.tscn" id="1_jqnks"]
 [ext_resource type="PackedScene" uid="uid://nhviju0630d7" path="res://interactables/dagger.tscn" id="1_na3sx"]
 [ext_resource type="Resource" uid="uid://vgxoer3c2snx" path="res://items/key items/prison_key.tres" id="2_g4txt"]
+[ext_resource type="PackedScene" uid="uid://fubab7i71d8v" path="res://GUI/tab_menu.tscn" id="4_0wqqh"]
 [ext_resource type="Material" uid="uid://bnm5osvb534as" path="res://textures/mossy_bricks.tres" id="4_ksw38"]
 [ext_resource type="PackedScene" uid="uid://b2mpalwdwr62n" path="res://interactables/gate.tscn" id="4_xiqkm"]
 [ext_resource type="PackedScene" uid="uid://bidr2nmau5uhm" path="res://interactables/lever.tscn" id="5_dxcyw"]
@@ -40,7 +41,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6528044, 0.6046419, 1.4017
 [node name="PrisonKey" parent="." unique_id=1036520982 instance=ExtResource("6_g4txt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2035089, 0.28351772, 0)
 
+[node name="Player" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992136, 0)
+health_potion = ExtResource("8_08ddl")
+
+[node name="HUD" parent="Player" index="6" unique_id=113396407]
+layer = 0
+
 [node name="PauseMenu" parent="." unique_id=129820376 instance=ExtResource("1_jqnks")]
+
+[node name="TabMenu" parent="." unique_id=1032438489 instance=ExtResource("4_0wqqh")]
+
+[node name="UI_INVENTORY" parent="TabMenu/TabContainer" parent_id_path=PackedInt32Array(1032438489, 1020348376) index="1" unique_id=903454654 node_paths=PackedStringArray("inventory")]
+inventory = NodePath("../../../Player/Inventory")
+
+[node name="SubViewport" parent="TabMenu/TabContainer/UI_INVENTORY/ItemInfo/SubViewportContainer" parent_id_path=PackedInt32Array(1032438489, 68163753) index="0" unique_id=1808746019]
+size = Vector2i(660, 351)
+
+[node name="ItemDescription" parent="TabMenu/TabContainer/UI_INVENTORY/ItemInfo" parent_id_path=PackedInt32Array(1032438489, 704753845) index="2" unique_id=1222238378]
+vertical_alignment = 0
+
+[node name="UI_STATS" parent="TabMenu/TabContainer" parent_id_path=PackedInt32Array(1032438489, 1020348376) index="2" unique_id=286348586 node_paths=PackedStringArray("health", "mana", "stats")]
+health = NodePath("../../../Player/Health")
+mana = NodePath("../../../Player/Mana")
+stats = NodePath("../../../Player/Stats")
 
 [node name="Door" parent="." unique_id=503610575 instance=ExtResource("1_cktaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7223828, 1.2, -4.5358715)
@@ -54,10 +78,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017028332, -0.0061364174, 0
 use_collision = true
 size = Vector3(10, 0.1, 9.376465)
 material = SubResource("StandardMaterial3D_yney3")
-
-[node name="Player" parent="." unique_id=1381479001 instance=ExtResource("1_2wffs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992136, 0)
-health_potion = ExtResource("8_08ddl")
 
 [node name="WallWest" type="CSGBox3D" parent="." unique_id=378028514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.961236, 1.4494528, -0.0019497871)
@@ -111,7 +131,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9959345, 0.14386377, -1.790
 environment = SubResource("Environment_emsha")
 
 [connection signal="died" from="Player/Health" to="PauseMenu" method="_on_quit_button_pressed"]
+[connection signal="health_changed" from="Player/Health" to="TabMenu/TabContainer/UI_STATS" method="_update_health_bar"]
+[connection signal="mana_changed" from="Player/Mana" to="TabMenu/TabContainer/UI_STATS" method="_update_mana_bar"]
+[connection signal="player_exp_changed" from="Player/Stats" to="TabMenu/TabContainer/UI_STATS" method="_update_level_bar"]
+[connection signal="player_level_changed" from="Player/Stats" to="TabMenu/TabContainer/UI_STATS" method="_update_level_label"]
+[connection signal="stat_changed" from="Player/Stats" to="TabMenu/TabContainer/UI_STATS" method="_update_stat_bar"]
 [connection signal="pulled" from="Lever" to="Gate" method="open"]
 
 [editable path="Player"]
 [editable path="Player/HUD"]
+[editable path="TabMenu"]

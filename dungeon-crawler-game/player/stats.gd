@@ -9,8 +9,7 @@ var stat_data: Dictionary[Type, Stat] = {}
 @export var health: Health
 @export var mana: Mana
 
-signal stat_exp_changed(stat_type: Type, stat_exp: int)
-signal stat_level_changed(stat_type: Type, stat_level: int)
+signal stat_changed(stat_type: Type, stat: Stat)
 signal player_exp_changed(player_exp: int, next_level_exp: int)
 signal player_level_changed(player_level: int)
 
@@ -50,9 +49,8 @@ func add_stat_exp(stat_type: Type, value: int) -> void:
 	elif value <= 0:
 		push_warning("Exp value must be above 0")
 		return
-	if stat_data[stat_type].gain_exp(value):
-		stat_level_changed.emit(stat_type, stat_data[stat_type].level)
-	stat_exp_changed.emit(stat_type, stat_data[stat_type].exp_points)
+	stat_data[stat_type].gain_exp(value)
+	stat_changed.emit(stat_type, stat_data[stat_type])
 
 func add_player_exp(value: int) -> void:
 	if value <= 0:
@@ -61,11 +59,11 @@ func add_player_exp(value: int) -> void:
 	var levels_gained: bool = false
 	self.player_exp += value
 	while player_exp >= self.get_next_player_exp():
-				self.player_exp -= self.get_next_player_exp()
-				health.increase_max(floori(2*pow(1.75, self.player_level-1)))
-				mana.increase_max(floori(2*pow(1.3, self.player_level-1)))
-				self.player_level += 1
-				levels_gained = true
+		self.player_exp -= self.get_next_player_exp()
+		health.increase_max(floori(2*pow(1.75, self.player_level-1)))
+		mana.increase_max(floori(2*pow(1.3, self.player_level-1)))
+		self.player_level += 1
+		levels_gained = true
 	if levels_gained:
 		player_level_changed.emit(self.player_level)
 	player_exp_changed.emit(self.player_exp, self.get_next_player_exp())
