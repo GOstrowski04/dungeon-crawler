@@ -7,7 +7,6 @@ class_name WeaponData
 @export var damage_type: DamageTypes.Type
 func _init() -> void:
 	self.type = ItemData.Type.WEAPON
-
 func show_stats() -> String:
 	var lines: PackedStringArray = [
 		"[color=#ff5555]%s: %d[/color]" % [tr("UI_WEAPON_DMG"),damage],
@@ -17,3 +16,6 @@ func show_stats() -> String:
 		tr(self.description)
 	]
 	return "\n".join(lines)
+
+func get_slot() -> Slot:
+	return ItemData.Slot.WEAPON

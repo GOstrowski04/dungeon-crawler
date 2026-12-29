@@ -20,6 +20,9 @@ UI_WEAPON_DMG,Damage,Obrażenia
 UI_WEAPON_SPEED,Attack Speed,Szybkość ataku
 UI_WEAPON_REACH,Reach,Zasięg
 UI_WEAPON_TYPE,Damage Type,Typ obrażeń
+UI_USE_BUTTON,Use,Użyj
+UI_EQUIP_BUTTON,Equip,Nałóż
+UI_UNEQUIP_BUTTON,Unequip,Zdejmij
 BTN_CONTINUE,Continue,Kontynuuj
 BTN_SETTINGS,Settings,Opcje
 BTN_QUIT,Quit, Wyjdź
