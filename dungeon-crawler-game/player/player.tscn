@@ -7,8 +7,12 @@
 [ext_resource type="Script" uid="uid://dskj70lerl2wo" path="res://player/health.gd" id="4_yw30f"]
 [ext_resource type="Script" uid="uid://dfhab50mm5wew" path="res://player/mana.gd" id="5_qjkh3"]
 [ext_resource type="Script" uid="uid://u1w86qjpqlso" path="res://player/stats.gd" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://f0nu6o5cl7xr" path="res://player/melee_attack.gd" id="7_rgyib"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ff44n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4m8no"]
+radius = 0.25
 
 [node name="Player" type="CharacterBody3D" unique_id=367584321]
 script = ExtResource("1_oul6g")
@@ -22,6 +26,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56891924, 0)
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=921241500]
 target_position = Vector3(0, 0, -1.75)
 collide_with_areas = true
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="Camera3D" unique_id=1562079649]
+shape = SubResource("SphereShape3D_4m8no")
+target_position = Vector3(0, 0, -1.5)
 
 [node name="Inventory" type="Node" parent="." unique_id=608396097 node_paths=PackedStringArray("health", "mana")]
 script = ExtResource("3_g1dw6")
@@ -42,6 +50,14 @@ script = ExtResource("5_qjkh3")
 script = ExtResource("6_g6k8r")
 health = NodePath("../Health")
 mana = NodePath("../Mana")
+
+[node name="MeleeAttack" type="Node" parent="." unique_id=31275212 node_paths=PackedStringArray("camera_shape", "equipment")]
+script = ExtResource("7_rgyib")
+camera_shape = NodePath("../Camera3D/ShapeCast3D")
+equipment = NodePath("../Equipment")
+
+[node name="AttackCooldown" type="Timer" parent="MeleeAttack" unique_id=1884285611]
+one_shot = true
 
 [node name="HUD" parent="." unique_id=113396407 instance=ExtResource("2_rkbax")]
 

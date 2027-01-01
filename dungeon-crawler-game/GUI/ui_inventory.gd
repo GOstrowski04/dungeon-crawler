@@ -35,6 +35,8 @@ func refresh():
 		item_button.text = tr(item.name)
 		if item.type == ItemData.Type.CONSUMABLE:
 			item_button.text += ": " + str(inventory.consumables[item])
+		if equipment.is_equipped(item):
+			item_button.text += " " + tr("UI_ITEM_EQUIPPED")
 		item_button.alignment =HORIZONTAL_ALIGNMENT_LEFT
 		item_button.pressed.connect(_on_item_selected.bind(item))
 		items.add_child(item_button)

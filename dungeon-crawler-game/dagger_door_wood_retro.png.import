@@ -2,11 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5b2nbchx3yoc"
+uid="uid://bk11jo7xjfn41"
 path.s3tc="res://.godot/imported/dagger_door_wood_retro.png-425a146c7f487e1affe127327022bd71.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
+}
+generator_parameters={
+"md5": "725802b1a197105c4966d03c08c47bb2"
 }
 
 [deps]

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bidr2nmau5uhm" path="res://interactables/lever.tscn" id="5_dxcyw"]
 [ext_resource type="Texture2D" uid="uid://bmr5v25550ibb" path="res://textures/bricks_floor.png" id="5_emsha"]
 [ext_resource type="PackedScene" uid="uid://wgday303s60g" path="res://interactables/prison_key.tscn" id="6_g4txt"]
+[ext_resource type="PackedScene" uid="uid://dt0dg0xs0seom" path="res://enemy.tscn" id="7_mrt1n"]
 [ext_resource type="Resource" uid="uid://dqfpfpskoc7rx" path="res://items/consumables/health_potion.tres" id="8_08ddl"]
 [ext_resource type="PackedScene" uid="uid://cmlfkt7ggtkfw" path="res://items/consumables/health_potion.tscn" id="8_f1016"]
 
@@ -45,24 +46,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2035089, 0.28351772, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992136, 0)
 health_potion = ExtResource("8_08ddl")
 
-[node name="HUD" parent="Player" index="7" unique_id=113396407]
+[node name="HUD" parent="Player" index="8" unique_id=113396407]
 layer = 0
+
+[node name="Enemy" parent="." unique_id=1554144281 instance=ExtResource("7_mrt1n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29319, 0.54386353, 3.1217442)
+
+[node name="Health" parent="Enemy" index="0" unique_id=1062572519]
+max_health = 3
 
 [node name="PauseMenu" parent="." unique_id=129820376 instance=ExtResource("1_jqnks")]
 
 [node name="TabMenu" parent="." unique_id=1032438489 instance=ExtResource("4_0wqqh")]
 
 [node name="UI_INVENTORY" parent="TabMenu/TabContainer" parent_id_path=PackedInt32Array(1032438489, 1020348376) index="1" unique_id=903454654 node_paths=PackedStringArray("inventory", "equipment")]
+visible = false
 inventory = NodePath("../../../Player/Inventory")
 equipment = NodePath("../../../Player/Equipment")
+
+[node name="SubViewport" parent="TabMenu/TabContainer/UI_INVENTORY/ItemInfo/SubViewportContainer" parent_id_path=PackedInt32Array(1032438489, 68163753) index="0" unique_id=1808746019]
+size = Vector2i(2, 2)
 
 [node name="ItemDescription" parent="TabMenu/TabContainer/UI_INVENTORY/ItemInfo/VBoxContainer" parent_id_path=PackedInt32Array(1032438489, 2119535307) index="0" unique_id=1222238378]
 vertical_alignment = 0
 
-[node name="UI_STATS" parent="TabMenu/TabContainer" parent_id_path=PackedInt32Array(1032438489, 1020348376) index="2" unique_id=286348586 node_paths=PackedStringArray("health", "mana", "stats")]
+[node name="UI_STATS" parent="TabMenu/TabContainer" parent_id_path=PackedInt32Array(1032438489, 1020348376) index="2" unique_id=286348586 node_paths=PackedStringArray("health", "mana", "stats", "equipment")]
+visible = true
 health = NodePath("../../../Player/Health")
 mana = NodePath("../../../Player/Mana")
 stats = NodePath("../../../Player/Stats")
+equipment = NodePath("../../../Player/Equipment")
+
+[node name="Impact" parent="TabMenu/TabContainer/UI_STATS/ResistanceStats/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1032438489, 1772101952) index="1" unique_id=1994239747]
+vertical_alignment = 1
+
+[node name="Magic" parent="TabMenu/TabContainer/UI_STATS/ResistanceStats/HBoxContainer/VBoxContainer2" parent_id_path=PackedInt32Array(1032438489, 983113205) index="0" unique_id=512475540]
+vertical_alignment = 1
+
+[node name="Fire" parent="TabMenu/TabContainer/UI_STATS/ResistanceStats/HBoxContainer/VBoxContainer2" parent_id_path=PackedInt32Array(1032438489, 983113205) index="1" unique_id=541303134]
+vertical_alignment = 1
 
 [node name="Door" parent="." unique_id=503610575 instance=ExtResource("1_cktaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7223828, 1.2, -4.5358715)
@@ -140,4 +162,5 @@ environment = SubResource("Environment_emsha")
 
 [editable path="Player"]
 [editable path="Player/HUD"]
+[editable path="Enemy"]
 [editable path="TabMenu"]

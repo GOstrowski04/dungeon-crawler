@@ -1,5 +1,5 @@
 extends CharacterBody3D
-
+class_name Player
 
 const SPEED = 4.0
 @export var mouse_sensitivity := 0.0015
@@ -12,6 +12,8 @@ const SPEED = 4.0
 @onready var health: Health = $Health
 @onready var mana: Mana = $Mana
 @onready var stats: Stats = $Stats
+@onready var melee_attack: MeleeAttack = $MeleeAttack
+@onready var equipment: Equipment = $Equipment
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	TranslationServer.set_locale("pl")
@@ -30,7 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				target.interact(self)
 	if event.is_action_pressed("use_item"):
 		inventory.use_item(health_potion)
-
+	if event.is_action_pressed("attack"):
+		melee_attack.try_attack()
 func _physics_process(delta: float) -> void:
 	# Handles gravity.
 	if not is_on_floor():
@@ -50,3 +53,7 @@ func _physics_process(delta: float) -> void:
 
 func show_message(text: String) -> void:
 	hud.show_message(text)
+
+func take_damage(damage: int, damage_type: DamageTypes.Type):
+	var res = minf(equipment.get_resistances()[damage_type], 1.0)
+	health.reduce_health(roundi(damage * (1-res)))

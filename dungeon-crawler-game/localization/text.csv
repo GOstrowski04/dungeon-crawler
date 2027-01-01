@@ -11,6 +11,11 @@ WEAPON_DAGGER_DESC,Dagger description, Opis sztyletu
 UI_LEVEL,Level,Poziom
 UI_HEALTH,Health,Życie
 UI_STATS,Stats,Statystyki
+UI_RESISTANCE_STATS,Resistances,Odporność
+UI_DAMAGE_TYPE_SLASH,Slash, Cięte
+UI_DAMAGE_TYPE_IMPACT,Impact, Obuchowe
+UI_DAMAGE_TYPE_MAGIC,Magic, Magiczne
+UI_DAMAGE_TYPE_FIRE,Fire, Ogień
 UI_INVENTORY,Inventory,Ekwipunek
 UI_WEAPONS,Weapons,Broń
 UI_ARMOR,Armor,Zbroja

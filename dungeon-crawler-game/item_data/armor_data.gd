@@ -12,8 +12,10 @@ func show_stats() -> String:
 	var lines: PackedStringArray = [
 		"[color=#ff5555]%s: %d[/color]" % [tr("UI_ARMOR_DEFENSE"),defense],
 		"[color=#ffd166]%s: %s[/color]" % [tr("UI_ARMOR_TYPE"),tr("UI_ARMOR_TYPE_"+ItemData.Slot.keys()[slot])],
-		tr(self.description)
 	]
+	for i in DamageTypes.Type:
+		lines.append("%s: %.1f%%" % [tr("UI_DAMAGE_TYPE_" + DamageTypes.Type.find_key(i)), get_resistance(i)*100])
+	lines.append(tr(self.description))
 	return "\n".join(lines)
 
 func get_resistance(res_type: DamageTypes.Type) -> float:

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dt0dg0xs0seom"]
+
+[ext_resource type="Script" uid="uid://buc0a0hjhy6om" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://dskj70lerl2wo" path="res://player/health.gd" id="1_7k104"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4gyqm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+transparency = 1
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1554144281]
+script = ExtResource("1_4gyqm")
+
+[node name="Health" type="Node" parent="." unique_id=1062572519]
+script = ExtResource("1_7k104")
+metadata/_custom_type_script = "uid://dskj70lerl2wo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1251101117]
+shape = SubResource("BoxShape3D_4gyqm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1131820986]
+mesh = SubResource("BoxMesh_4gyqm")
+surface_material_override/0 = SubResource("StandardMaterial3D_4gyqm")

@@ -9,7 +9,7 @@ var current_health: int
 func _ready() -> void:
 	current_health = max_health
 
-func take_damage(amount: int) -> void:
+func reduce_health(amount: int) -> void:
 	if current_health > 0:
 		current_health = maxi(0, current_health-amount)
 		health_changed.emit(current_health, max_health)

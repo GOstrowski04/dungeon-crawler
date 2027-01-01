@@ -14,11 +14,24 @@ extends VBoxContainer
 @onready var matk_label: Label = $BattleStats/Magical/MATK/MATKBar/MATKLabel
 @onready var mdef_bar: ProgressBar = $BattleStats/Magical/MDEF/MDEFBar
 @onready var mdef_label: Label = $BattleStats/Magical/MDEF/MDEFBar/MDEFLabel
+@onready var slash_label: Label = $ResistanceStats/HBoxContainer/VBoxContainer/Slash
+@onready var impact_label: Label = $ResistanceStats/HBoxContainer/VBoxContainer/Impact
+@onready var magic_label: Label = $ResistanceStats/HBoxContainer/VBoxContainer2/Magic
+@onready var fire_label: Label = $ResistanceStats/HBoxContainer/VBoxContainer2/Fire
 
 @export var health: Health
 @export var mana: Mana
 @export var stats: Stats
+@export var equipment: Equipment
+
+var resistances: Dictionary[DamageTypes.Type, Label]
 func _ready() -> void:
+	resistances = {
+		DamageTypes.Type.SLASH: slash_label,
+		DamageTypes.Type.IMPACT: impact_label,
+		DamageTypes.Type.MAGIC: magic_label,
+		DamageTypes.Type.FIRE: fire_label,
+	}
 	self._update_health_bar(health.current_health, health.max_health)
 	self._update_mana_bar(mana.current_mana, mana.max_mana)
 	self._update_stat_bar(Stats.Type.PHYS_ATK, stats.stat_data[Stats.Type.PHYS_ATK])
@@ -27,8 +40,14 @@ func _ready() -> void:
 	self._update_stat_bar(Stats.Type.MAG_DEF, stats.stat_data[Stats.Type.MAG_DEF])
 	self._update_level_bar(stats.player_exp, stats.get_next_player_exp())
 	self._update_level_label(stats.player_level)
+	self._update_resistances()
 
-
+func _update_resistances():
+	var temp: Dictionary[DamageTypes.Type, float] = equipment.get_resistances()
+	for i in temp:
+		var label = resistances[i]
+		label.text = "%s: %.1f%%" % [tr("UI_DAMAGE_TYPE_" + DamageTypes.Type.find_key(i)), temp[i]*100]
+		
 func _update_health_bar(current_health: int, max_health: int):
 	health_bar.max_value = max_health
 	health_bar.value = current_health
