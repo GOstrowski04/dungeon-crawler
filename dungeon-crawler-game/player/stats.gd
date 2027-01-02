@@ -34,7 +34,7 @@ class Stat:
 		return levels_gained
 
 	func get_next_exp() -> int:
-		return floori(100 * (pow(1.25, self.level-1)))
+		return floori(10 * (pow(1.25, self.level-1)))
 
 func _ready() -> void:
 	for i: Type in Type.values():
@@ -70,3 +70,6 @@ func add_player_exp(value: int) -> void:
 
 func get_next_player_exp() -> int:
 		return floori(10 * (pow(1.6, self.player_level-1)))
+
+func get_stat_level(stat_type: Type) -> int:
+	return stat_data[stat_type].level

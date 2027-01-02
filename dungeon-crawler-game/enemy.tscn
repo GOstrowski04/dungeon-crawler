@@ -8,10 +8,19 @@
 [sub_resource type="BoxMesh" id="BoxMesh_4gyqm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+resource_local_to_scene = true
 transparency = 1
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1554144281]
+[sub_resource type="BoxMesh" id="BoxMesh_qi2p4"]
+size = Vector3(0.5, 1, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gyqm"]
+radius = 4.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1554144281 groups=["enemies"]]
 script = ExtResource("1_4gyqm")
+gained_exp = 1
+attack_speed = 1.0
 
 [node name="Health" type="Node" parent="." unique_id=1062572519]
 script = ExtResource("1_7k104")
@@ -23,3 +32,19 @@ shape = SubResource("BoxShape3D_4gyqm")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1131820986]
 mesh = SubResource("BoxMesh_4gyqm")
 surface_material_override/0 = SubResource("StandardMaterial3D_4gyqm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1069760104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.59056616)
+mesh = SubResource("BoxMesh_qi2p4")
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=2060301052]
+one_shot = true
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1116732695]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1163964551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3708682)
+shape = SubResource("SphereShape3D_4gyqm")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=400580169]
+one_shot = true

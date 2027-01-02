@@ -17,7 +17,8 @@ const SPEED = 4.0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	TranslationServer.set_locale("pl")
-
+	for i in get_tree().get_nodes_in_group("enemies"):
+		i.died.connect(stats.add_player_exp)
 func _unhandled_input(event: InputEvent) -> void:
 	# Handles camera movement with mouse.
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

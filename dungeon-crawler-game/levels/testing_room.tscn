@@ -49,8 +49,11 @@ health_potion = ExtResource("8_08ddl")
 [node name="HUD" parent="Player" index="8" unique_id=113396407]
 layer = 0
 
-[node name="Enemy" parent="." unique_id=1554144281 instance=ExtResource("7_mrt1n")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29319, 0.54386353, 3.1217442)
+[node name="Enemy" parent="." unique_id=1911207807 instance=ExtResource("7_mrt1n")]
+transform = Transform3D(0.99985194, 0.007807887, 0.015339143, -0.007816041, 0.99996936, 0.00047173168, -0.015334987, -0.0005915677, 0.99988234, 12.804411, 0.54386353, -0.36366844)
+gained_exp = 5
+attack_speed = 0.5
+dmg_amount = 1
 
 [node name="Health" parent="Enemy" index="0" unique_id=1062572519]
 max_health = 3
@@ -95,6 +98,12 @@ required_key = ExtResource("2_g4txt")
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=709048090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017028332, -0.0061364174, 0.3233881)
+use_collision = true
+size = Vector3(10, 0.1, 9.376465)
+material = SubResource("StandardMaterial3D_yney3")
+
+[node name="Floor3" type="CSGBox3D" parent="." unique_id=684761258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.986946, -0.0061364174, 0.3233881)
 use_collision = true
 size = Vector3(10, 0.1, 9.376465)
 material = SubResource("StandardMaterial3D_yney3")

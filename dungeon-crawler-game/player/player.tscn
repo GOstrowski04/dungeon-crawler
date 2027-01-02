@@ -51,10 +51,11 @@ script = ExtResource("6_g6k8r")
 health = NodePath("../Health")
 mana = NodePath("../Mana")
 
-[node name="MeleeAttack" type="Node" parent="." unique_id=31275212 node_paths=PackedStringArray("camera_shape", "equipment")]
+[node name="MeleeAttack" type="Node" parent="." unique_id=31275212 node_paths=PackedStringArray("camera_shape", "equipment", "stats")]
 script = ExtResource("7_rgyib")
 camera_shape = NodePath("../Camera3D/ShapeCast3D")
 equipment = NodePath("../Equipment")
+stats = NodePath("../Stats")
 
 [node name="AttackCooldown" type="Timer" parent="MeleeAttack" unique_id=1884285611]
 one_shot = true
